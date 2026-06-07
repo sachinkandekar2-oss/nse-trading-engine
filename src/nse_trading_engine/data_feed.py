@@ -103,6 +103,19 @@ def fetch_market_depth(
     return resp.get("d", {})
 
 
+def _index_symbol(symbol: str) -> str:
+    """Map common index names to Fyers API symbol format."""
+    index_map = {
+        "NIFTY": "NSE:NIFTY50-INDEX",
+        "NIFTY50": "NSE:NIFTY50-INDEX",
+        "BANKNIFTY": "NSE:NIFTYBANK-INDEX",
+        "NIFTYBANK": "NSE:NIFTYBANK-INDEX",
+        "FINNIFTY": "NSE:FINNIFTY-INDEX",
+        "MIDCPNIFTY": "NSE:MIDCPNIFTY-INDEX",
+    }
+    return index_map.get(symbol.upper(), _fyers_symbol(symbol))
+
+
 def fetch_option_chain(
     fyers: fyersModel.FyersModel,
     symbol: str,
@@ -110,9 +123,7 @@ def fetch_option_chain(
 ) -> dict[str, Any]:
     """Fetch option chain data."""
     data = {
-        "symbol": _fyers_symbol(symbol, segment="INDEX")
-        if symbol.upper() in ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY")
-        else _fyers_symbol(symbol),
+        "symbol": _index_symbol(symbol),
         "strikecount": strike_count,
         "timestamp": "",
     }
