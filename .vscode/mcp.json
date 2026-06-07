@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "nse-trading-engine": {
+      "command": "python",
+      "args": ["-m", "nse_trading_engine.server"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    }
+  }
+}
